@@ -1,0 +1,13 @@
+# Render Blueprint for the PUBLIC frontend (static site).
+# Static sites are free, unlimited, and never sleep.
+services:
+  - type: web
+    name: cv-frontend
+    runtime: static
+    buildCommand: ""                # plain HTML/CSS/JS: nothing to build
+    staticPublishPath: .            # serve the repo root (index.html)
+    autoDeploy: true
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
